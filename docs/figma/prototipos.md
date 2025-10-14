@@ -25,7 +25,7 @@ Este documento centraliza toda la información sobre los **diseños y prototipos
 ## Enlaces Principales
 
 ### Proyecto Principal
-**URL:** [https://www.figma.com/file/XXXXX/nombre-proyecto](URL_COMPLETA_DE_FIGMA)
+**URL:** [https://www.figma.com/design/uHOo5HiVdv8DNJB2gU36GF/TIENDA-ONLINE?node-id=0-1&t=FK2FDoebV1CBFVkO-1]
 
 ---
 
@@ -43,8 +43,8 @@ Este documento centraliza toda la información sobre los **diseños y prototipos
   - Enlaces: #397AD6
 
 **Tipografía:**
-- **Principal:** [Nombre de fuente] - Textos y contenido
-- **Títulos:** [Nombre de fuente] - Encabezados
+- **Principal:** Arial - Textos y contenido
+- **Títulos:** Figma Hand - Encabezados
 
 
 **Espaciado:**
