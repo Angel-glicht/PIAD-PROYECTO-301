@@ -34,14 +34,13 @@ Este documento centraliza toda la información sobre los **diseños y prototipos
 ### Sistema de Diseño
 
 **Paleta de colores:**
-- **Color primario:** #XXXXXX - Acciones principales
-- **Color secundario:** #XXXXXX - Elementos complementarios
-- **Color de acento:** #XXXXXX - Llamadas a la acción
+- **Color primario:** #C8BA2D - Acciones principales
+- **Color secundario:** #807676 - Elementos complementarios
+- **Color de acento:** #100F0F - Llamadas a la acción
 - **Colores de estado:**
-  - Éxito: #XXXXXX
-  - Error: #XXXXXX
-  - Advertencia: #XXXXXX
-  - Info: #XXXXXX
+  - Éxito: #DA1111
+  - Error: #962323
+  - Enlaces: #397AD6
 
 **Tipografía:**
 - **Principal:** [Nombre de fuente] - Textos y contenido
