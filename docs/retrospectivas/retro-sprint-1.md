@@ -4,16 +4,16 @@
 **Duración del Sprint:** [Fecha inicio] - [Fecha fin]
 
 ## ¿Qué funcionó bien?
-- [Práctica o evento positivo 1]
-- [Práctica o evento positivo 2]
+- [Carrito de compras y sus categorias]
+- [Metodos de pago]
 
 ## ¿Qué no funcionó?
-- [Problema o impedimento 1]
-- [Problema o impedimento 2]
+- [Parte del contenido del los frame]
+- [Ordenar bien los el contenido]
 
 ## ¿Qué podemos mejorar?
-- [Acción de mejora 1]
-- [Acción de mejora 2]
+- [El orden del cotenido del proyecto]
+- [La vizua ]
 
 ## Métricas del Sprint
 - **Historias completadas:** X de Y
