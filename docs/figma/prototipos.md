@@ -1,10 +1,8 @@
-​
-GONZALES INUMA, MIGUEL ANGEL​
-# Prototipos del Proyecto
+# Prototipos del Proyecto Tienda Online Móvil
 
 ## Información del Documento
 
-**Última actualización:** [13/10/2025]  
+**Última actualización:** [15/10/2025]  
 **Versión del prototipo:** [v1.0]  
 **Herramienta:** Figma  
 
@@ -12,7 +10,7 @@ GONZALES INUMA, MIGUEL ANGEL​
 
 ## Propósito del Prototipo
 
-Este documento centraliza toda la información sobre los **diseños y prototipos** creados en Figma para el proyecto. Sirve como **puente entre el diseño UX/UI y el desarrollo técnico**, facilitando la implementación durante los sprints.
+Este documento centraliza toda la información sobre los **diseños y prototipos** creados en Figma para el proyecto de la tienda online móvil. Sirve como **puente entre el diseño UX/UI y el desarrollo técnico**, facilitando la implementación durante los sprints.
 
 **Objetivos del prototipo:**
 - Validar la **experiencia de usuario** antes de desarrollar
@@ -34,17 +32,17 @@ Este documento centraliza toda la información sobre los **diseños y prototipos
 ### Sistema de Diseño
 
 **Paleta de colores:**
-- **Color primario:** #C8BA2D - Acciones principales
-- **Color secundario:** #807676 - Elementos complementarios
-- **Color de acento:** #100F0F - Llamadas a la acción
+- **Color primario:** #F7C81A  -  Acciones principales, botones , elementos
+- **Color secundario:** #989291  -  Elementos complementarios, fondos sutiles.
+- **Color de texto:** #000000  - Texto principal, íconos.
 - **Colores de estado:**
-  - Éxito: #DA1111
-  - Error: #962323
-  - Enlaces: #397AD6
+  - Éxito: (No visible, sugerido: Verde)
+  - Error: #FF0000
+  - Advertencia: #B42226
 
 **Tipografía:**
-- **Principal:** Arial - Textos y contenido
-- **Títulos:** Figma Hand - Encabezados
+- **Principal:** [Arial] - Textos y contenido
+- **Títulos:** [FigmaHand] - Encabezados
 
 
 **Espaciado:**
@@ -54,24 +52,33 @@ Este documento centraliza toda la información sobre los **diseños y prototipos
 ---
 
 ## Pantallas incluidas:**
+Se ha prototipado el Flujo Principal de Compra, cubriendo desde el inicio hasta el pago.
+
 ### Flujo Principal
-1. **Página de bienvenida**
+1. **Pantalla de Bienvenida / Inicio**
    
+2. **Formulario de Registro / Login**
+   
+3. **Catálogo / Ofertas**
+   
+4. **Detalles del Producto / Variantes**
 
-2. **Formulario de registro**
-   
+4. **Perfil de Usuario**
 
-3. **Verificación de email**
-   
+4. **Carrito de Compras**
 
-4. **Login**
+4. **Checkout: Caja / Método de PagoLogin**
    
+4. **Formularios de Pago**
+
+4. **Modales de Confirmación/Cierre**
+
 
 **Interacciones prototipadas:**
-- Navegación entre pantallas
-- Validación de formularios
-- Mensajes de error/éxito
-- Estados de carga (loading)
+- Navegación del catálogo al detalle del producto.
+- Adición al carrito y visualización.
+- Flujo completo de Checkout con selección de pago.
+- Navegación entre las pestañas principales (Catálogo, Ofertas, Perfil).
 
 
 ## 🧩 Componentes Reutilizables
@@ -88,17 +95,10 @@ Este documento centraliza toda la información sobre los **diseños y prototipos
 #### Formularios
 - **Input text:** Entrada de texto estándar
 - **Input password:** Con toggle de visibilidad
-- **Select dropdown:** Con búsqueda
-- **Checkbox:** Individual y grupos
-- **Radio buttons:** Opciones excluyentes
-- **Date picker:** Selección de fechas
-- **File upload:** Carga de archivos
 
 #### Navegación
 - **Navbar:** Barra superior de navegación
-- **Sidebar:** Menú lateral colapsable
-- **Tabs:** Pestañas para contenido
-- **Pagination:** Paginación de listas
+- **Íconos de E-commerce:** Carrito, Búsqueda, Usuario, Corazón, Flechas de navegación.
 
 #### Feedback
 - **Toast notifications:** Mensajes temporales
@@ -109,9 +109,6 @@ Este documento centraliza toda la información sobre los **diseños y prototipos
 
 #### Visualización de datos
 - **Cards:** Tarjetas de información
-- **Tables:** Tablas de datos
-- **Charts:** Gráficos (si aplica)
-- **Stats cards:** Tarjetas de estadísticas
 
 ---
 
@@ -119,7 +116,7 @@ Este documento centraliza toda la información sobre los **diseños y prototipos
 
 **Breakpoints definidos:**
 - **Mobile:** 320px - 767px
-- **Desktop:** 1024px+
+- **Desktop:** 1440px+
 
 ### Accesibilidad
 
@@ -188,15 +185,15 @@ R: En Figma, selecciona cualquier elemento y revisa el panel de propiedades. Tod
 R: Consulta primero con el equipo. Si es un caso único, crea una variante. Si es recurrente, actualiza el componente base en Figma.
 
 **P: ¿Cómo exporto assets de Figma?**  
-R: Selecciona el elemento → Export → Configura formato y resolución → Export [nombre].
+R: Selecciona el elemento → Export → Configura formato y resolución → Export.
 
 ---
 
 ## Contacto y Soporte
 
-**Responsable de diseño:** [Nombre]  
+**Responsable de diseño:** [Angel]  
 **Canal de comunicación:** [Slack, Discord, etc.]  
-**Horario de disponibilidad:** [Especificar]
+**Horario de disponibilidad:** [24/7]
 
 **Para dudas sobre el prototipo:**
 1. Revisar este documento primero
@@ -221,6 +218,8 @@ R: Selecciona el elemento → Export → Configura formato y resolución → Exp
 
 ---
 
-**Última actualización:** [Fecha]  
-**Mantenido por:** [Equipo de diseño/Product Owner]  
+**Última actualización:** [15-10-2025]  
+**Mantenido por:** [Angel]  
 **Versión del documento:** 1.0
+
+*** En caso este correo llegue a tu bandeja de entrada, fuera de tu jornada diaria laboral, deberás revisarlo al día hábil siguiente ***
