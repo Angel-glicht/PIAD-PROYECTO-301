@@ -14,7 +14,7 @@ Este repositorio contiene el desarrollo de LOvEL SHOP, una tienda online diseña
 
 ### Backend 
 - Node.js / JavaScript / Express
-- Base de datos: MySQL
+- Base de datos: PostgreSQL
 
 ## Estructura del Proyecto
 Se considera las estructuras del frontend y backend en el mismo repositorio ya que el proyecto trabajado
