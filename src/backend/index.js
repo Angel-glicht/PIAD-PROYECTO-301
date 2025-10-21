@@ -19,7 +19,7 @@ app.get('/',(req, res) => {
 });
 
 //rutas que deseo usar
-app.use('api/users',userRoutes);
+app.use('/api/users',userRoutes);
 
 app.listen(PORT,()=>{
     console.log("Servidor corriendo exitosamente")

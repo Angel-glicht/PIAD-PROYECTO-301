@@ -1,3 +1,4 @@
+// src/backend/services/userServices.js
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
@@ -11,9 +12,7 @@ export const userServices = {
       throw new Error('Error al obtener usuarios: ' + error.message);
     }
   },
-};
 
-export const Service = {
   // Crear usuario
   async createUser(data) {
     try {
@@ -25,4 +24,19 @@ export const Service = {
       throw new Error('Error al crear usuario: ' + error.message);
     }
   },
+
+  // Actualizar usuario
+  async updateUser(id, data){
+    try{
+      return await prisma.user.update({
+        where: {id:parseInt(id)},
+        data: data
+      });
+    }catch(error){
+        throw error ('Error al actualiza usuario' + error.message);
+    }
+  }
+
+
 };
+
