@@ -1,10 +1,10 @@
-import { userService } from "../services/userServices.js";
+import { userServices } from "../services/userServices.js";
 
 export const userController = {
   // Obtener todos los usuarios
   async getUsers(req, res) {
     try {
-      const users = await userService.getAllUsers();
+      const users = await userServices.getAllUsers();
       res.status(200).json({
         success: true,
         data: users,
@@ -30,7 +30,7 @@ export const userController = {
         });
       }
 
-      const newUser = await userService.createUser({ email, name });
+      const newUser = await userServices.createUser({ email, name });
 
       res.status(201).json({
         success: true,
@@ -45,3 +45,4 @@ export const userController = {
     }
   },
 };
+
