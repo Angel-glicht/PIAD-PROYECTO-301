@@ -1,26 +1,36 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './swagger.js';
 import userRoutes from './routes/userRoutes.js';
 
+// Configuración de variables de entorno
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Middlewares
 app.use(cors());
 app.use(express.json());
-app.use(express.urlencoded({extended:true}));
+app.use(express.urlencoded({ extended: true }));
 
-app.get('/',(req, res) => {
-    res.json({
-        message: 'API corriendo correctamente'
-    })
+// Ruta principal
+app.get('/', (req, res) => {
+  res.json({
+    message: 'API corriendo correctamente',
+  });
 });
 
-//rutas que deseo usar
-app.use('/api/users',userRoutes);
+// Rutas
+app.use('/api/users', userRoutes);
 
-app.listen(PORT,()=>{
-    console.log("Servidor corriendo exitosamente")
-})
+// Documentación Swagger
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+// Servidor
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo exitosamente en el puerto ${PORT}`);
+});
+
