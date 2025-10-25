@@ -12,7 +12,7 @@ export const userController = {
     } catch (error) {
       res.status(500).json({
         success: false,
-        message: error.message
+        message: error.message,
       });
     }
   },
@@ -40,29 +40,56 @@ export const userController = {
     } catch (error) {
       res.status(500).json({
         success: false,
-        message: error.message
+        message: error.message,
       });
     }
   },
 
-  async updateUser (req, res){
-      try{
-        const {id} = req.params;
-        const updateData = req.body;
+  // Actualizar usuario existente
+  async updateUser(req, res) {
+    try {
+      const { id } = req.params;
+      const updateData = req.body;
 
-        const updateUser = await userServices.updateUser(id, updateData);
+      const updatedUser = await userServices.updateUser(id, updateData);
 
-        res.status(200).json({
-          success:true,
-          data:updateUser,
-          message: 'Usuario actualizado correctamente'
-        });
-
-      }catch(error){
-          res.status(500).json({
-        success: false,
-        message: error.message
+      res.status(200).json({
+        success: true,
+        data: updatedUser,
+        message: "Usuario actualizado correctamente",
       });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: error.message,
+      });
+    }
+  },
+
+  // Eliminar usuario existente
+  async deleteUser(req, res) {
+    try {
+      const { id } = req.params;
+
+      const deletedUser = await userServices.deleteUser(id);
+
+      if (!deletedUser) {
+        return res.status(404).json({
+          success: false,
+          message: "Usuario no encontrado",
+        });
       }
-  }
-}
+
+      res.status(200).json({
+        success: true,
+        message: "Usuario eliminado correctamente",
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: `Error al eliminar usuario: ${error.message}`,
+      });
+    }
+  },
+};
+

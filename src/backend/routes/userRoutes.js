@@ -64,9 +64,10 @@ router.get('/', userController.getUsers);
  *         description: Error del servidor
  */
 router.post('/', userController.createUser);
+
 /**
  * @swagger
- * /api/users:
+ * /api/users/{id}:
  *   put:
  *     summary: Actualizar usuario existente
  *     tags: [Users]
@@ -91,7 +92,7 @@ router.post('/', userController.createUser);
  *                 type: string
  *                 example: angel gonzales
  *     responses:
- *       201:
+ *       200:
  *         description: Usuario actualizado correctamente
  *         content:
  *           application/json:
@@ -105,15 +106,39 @@ router.post('/', userController.createUser);
  */
 router.put('/:id', userController.updateUser);
 
-
-// Rutas para llamar al usuario
-router.get('/', userController.getUsers);
-router.post('/', userController.createUser);
-router.put('/:id',userController.updateUser);
-
-// Metodo para eliminar DELETE
-// Metodo actualizar PUT
-// Metodo para modificar PATCH
+/**
+ * @swagger
+ * /api/users/{id}:
+ *   delete:
+ *     summary: Eliminar usuario existente
+ *     tags: [Users]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *         description: ID del usuario a eliminar
+ *     responses:
+ *       200:
+ *         description: Usuario eliminado correctamente
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 message:
+ *                   type: string
+ *                   example: Usuario eliminado correctamente
+ *       404:
+ *         description: Usuario no encontrado
+ *       500:
+ *         description: Error del servidor
+ */
+router.delete('/:id', userController.deleteUser);
 
 export default router;
 

@@ -26,17 +26,35 @@ export const userServices = {
   },
 
   // Actualizar usuario
-  async updateUser(id, data){
-    try{
+  async updateUser(id, data) {
+    try {
       return await prisma.user.update({
-        where: {id:parseInt(id)},
-        data: data
+        where: { id: parseInt(id) },
+        data: data,
       });
-    }catch(error){
-        throw error ('Error al actualiza usuario' + error.message);
+    } catch (error) {
+      throw new Error('Error al actualizar usuario: ' + error.message);
     }
-  }
+  },
 
+  // Eliminar usuario
+  async deleteUser(id) {
+    try {
+      // Verificar si existe el usuario
+      const user = await prisma.user.findUnique({
+        where: { id: parseInt(id) },
+      });
 
+      if (!user) return null;
+
+      await prisma.user.delete({
+        where: { id: parseInt(id) },
+      });
+
+      return user;
+    } catch (error) {
+      throw new Error('Error al eliminar usuario: ' + error.message);
+    }
+  },
 };
 
