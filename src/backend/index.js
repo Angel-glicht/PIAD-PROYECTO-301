@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './swagger.js';
 import userRoutes from './routes/userRoutes.js';
+import emailRoutes from './routes/emailRoutes.js';
 
 // Configuración de variables de entorno
 dotenv.config();
@@ -25,6 +26,7 @@ app.get('/', (req, res) => {
 
 // Rutas
 app.use('/api/users', userRoutes);
+app.use('/api/email', emailRoutes);
 
 // Documentación Swagger
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
