@@ -1,6 +1,6 @@
 import { userServices } from "../services/userServices.js";
 
-export const userController = {
+export const userControllers = {
   // Obtener todos los usuarios
   async getUsers(req, res) {
     try {
