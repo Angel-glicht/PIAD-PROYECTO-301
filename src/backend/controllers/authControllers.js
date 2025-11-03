@@ -15,9 +15,20 @@ export const authControllers = {
     } catch (error) {
       res.status(500).json({
         success: false,
-        message: error.message
+        message: error.message,
       });
     }
   },
-};  
 
+  //google callback
+  //Google Callback
+  async googleCallBack() {
+    try {
+      const user = req.user;
+      const token = generateToken(user.id, user.email);
+      res.redirect(`http://localhost:5173login-success?token=${token}`); //Vista de frontend exitoso
+    } catch (error) {
+      res.redirect(`http://localhost:5173/login-error?message=${error.message}`); //Vista de frontend si falla
+    }
+  },
+};
