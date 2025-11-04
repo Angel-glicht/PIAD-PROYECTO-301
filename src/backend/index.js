@@ -1,15 +1,15 @@
+// src/backend/index.js
+import "dotenv/config"; // <- CARGA .env INMEDIATAMENTE (debe ser la primera línea)
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 import passport from "passport";
+import "./config/passport.js";
 import session from "express-session";
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./swagger.js";
 import userRoutes from "./routes/userRoutes.js";
 import emailRoutes from "./routes/emailRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
-
-dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;

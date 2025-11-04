@@ -1,6 +1,6 @@
 import express from "express";
-import { authControllers } from "../controllers/authControllers.js";
 import passport from "passport";
+import { authControllers } from "../controllers/authControllers.js";
 
 const router = express.Router();
 
@@ -46,6 +46,12 @@ const router = express.Router();
  */
 router.post("/register", authControllers.register);
 
+router.get(
+  "/google",
+  passport.authenticate("google", {
+    scope: ["profile", "email"],
+  })
+);
 
 router.get(
   "/google/callback",
@@ -54,4 +60,6 @@ router.get(
   }),
   authControllers.googleCallBack
 );
+
 export default router;
+

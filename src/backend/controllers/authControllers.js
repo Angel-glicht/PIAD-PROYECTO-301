@@ -1,4 +1,12 @@
+// src/backend/controllers/authControllers.js
+import jwt from "jsonwebtoken";
 import { authServices } from "../services/authServices.js";
+
+function generateToken(id, email) {
+  const secret = process.env.JWT_SECRET || "default_secret";
+  const expiresIn = process.env.JWT_EXPIRES_IN || "3h";
+  return jwt.sign({ id, email }, secret, { expiresIn });
+}
 
 export const authControllers = {
   // Registro
@@ -20,15 +28,33 @@ export const authControllers = {
     }
   },
 
-  //google callback
-  //Google Callback
-  async googleCallBack() {
+  // Google callback — firma CORRECTA con req y res
+  async googleCallBack(req, res) {
     try {
+      // Passport pone el usuario en req.user si la autenticación fue exitosa
       const user = req.user;
+
+      if (!user) {
+        return res.redirect(
+          `http://localhost:5173/login-error?message=${encodeURIComponent(
+            "No user from Google"
+          )}`
+        );
+      }
+
       const token = generateToken(user.id, user.email);
-      res.redirect(`http://localhost:5173login-success?token=${token}`); //Vista de frontend exitoso
+
+      // Redirigimos al frontend con el token en query (nota la / en login-success)
+      return res.redirect(
+        `http://localhost:5173/login-success?token=${encodeURIComponent(token)}`
+      );
     } catch (error) {
-      res.redirect(`http://localhost:5173/login-error?message=${error.message}`); //Vista de frontend si falla
+      return res.redirect(
+        `http://localhost:5173/login-error?message=${encodeURIComponent(
+          error.message
+        )}`
+      );
     }
   },
 };
+

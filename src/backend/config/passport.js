@@ -7,45 +7,51 @@ const prisma = new PrismaClient();
 passport.use(
   new GoogleStrategy(
     {
-      clientID: process.CLIENT_ID,
-      clientSecret: process.CLIENT_SECRET,
-      callbackURL: "api/auth/google/callback",
+      clientID: process.env.CLIENT_ID,
+      clientSecret: process.env.CLIENT_SECRET,
+      callbackURL: "http://localhost:3000/api/auth/google/callback",
     },
-
-    async (profile, done) => {
+    async (accessToken, refreshToken, profile, done) => {
       try {
-        const email = profile.emails[0].value;
+        const email = profile.emails?.[0]?.value;
         const googleId = profile.id;
+        const avatar = profile.photos?.[0]?.value || null;
 
-        //Verificar que el usuario no exista en la BD
+        if (!googleId) return done(new Error("No Google id in profile"), null);
+
+        // 1) Si existe usuario con googleId -> devolverlo
         let user = await prisma.user.findUnique({
           where: { googleId },
         });
+        if (user) return done(null, user);
 
-        //Buscamos al usuario con su cuenta tradicional
-        if (!user) {
+        // 2) Si no, buscar por email (cuenta tradicional)
+        if (email) {
           user = await prisma.user.findUnique({
             where: { email },
           });
-          //Si encontramos al usuario lo actualizamos con google
+
           if (user) {
+            // existe por email -> actualizamos con googleId y avatar
             user = await prisma.user.update({
               where: { email },
-              data: { googleId: googleId, avatar: profile.photos[0].value },
+              data: { googleId, avatar },
             });
-            //Si no existe de ninguna forma
+            return done(null, user);
           }
-        } else {
-          user = await prisma.user.create({
-            data: {
-              email: email,
-              name: profile.displayName,
-              googleId: googleId,
-              avatar: profile.photos[0].value,
-            },
-          });
         }
-        return done(null, user);
+
+        // 3) Si no existe por googleId ni por email -> crear usuario nuevo
+        const newUser = await prisma.user.create({
+          data: {
+            email: email || `no-email-${googleId}@example.com`,
+            name: profile.displayName || "No name",
+            googleId,
+            avatar,
+          },
+        });
+
+        return done(null, newUser);
       } catch (error) {
         return done(error, null);
       }
@@ -53,16 +59,17 @@ passport.use(
   )
 );
 
-//Funciones para que passport maneje la sesion
-passport.serializeUser((user, done) =>{
-    done(null, user.id);
+// Serialización / deserialización para sesiones
+passport.serializeUser((user, done) => {
+  done(null, user.id);
 });
 
-passport.deserializeUser(async(id,done) =>{
-    try{
-        const user = await prisma.user.findUnique({where: id});
-        done(null, user);
-    }catch(error){
-        done(error, null);
-    }
+passport.deserializeUser(async (id, done) => {
+  try {
+    const user = await prisma.user.findUnique({ where: { id } });
+    done(null, user);
+  } catch (error) {
+    done(error, null);
+  }
 });
+
