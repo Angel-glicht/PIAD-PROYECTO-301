@@ -46,6 +46,37 @@ const router = express.Router();
  */
 router.post("/register", authControllers.register);
 
+
+/**
+ * @swagger
+ * /api/auth/login:
+ *   post:
+ *     summary: Iniciar sesion del usuario
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 example: angelito@gmail.com
+ *               password:
+ *                 type: string
+ *                 example: abc123
+ *     responses:
+ *       200:
+ *         description: incio de sesio exitoso
+ *       401:
+ *         description: credenciales invalidas
+ *       500:
+ *         description: error interno del servidor
+ */
+
+router.post("/login", authControllers.login);
+
 router.get(
   "/google",
   passport.authenticate("google", {

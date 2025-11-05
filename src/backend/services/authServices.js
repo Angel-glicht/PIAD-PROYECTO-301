@@ -28,4 +28,35 @@ export const authServices = {
       throw new Error("Error al registrar usuario: " + error);
     }
   },
+
+  // Iniciar sesión
+  async login(data) {
+    try {
+      const { email, password } = data;
+      const user = await prisma.user.findUnique({
+        where: { email },
+      });
+
+      if (!user) {
+        throw new Error("Usuario no encontrado");
+      }
+
+      // comparePassword espera (plainPassword, hashedPassword)
+      const isPasswordValid = await comparePassword(password, user.password);
+      if (!isPasswordValid) {
+        throw new Error("Contraseña incorrecta");
+      }
+
+      // Generar token y retornar user sin password
+      const token = generateToken(user.id, user.email);
+      const { password: _, ...userWithoutPassword } = user;
+
+      return {
+        user: userWithoutPassword,
+        token,
+      };
+    } catch (error) {
+      throw new Error(error.message || "Error al iniciar sesion");
+    }
+  },
 };

@@ -28,6 +28,37 @@ export const authControllers = {
     }
   },
 
+  // Login tradicional
+  async login(req, res) {
+    try {
+      const { email, password } = req.body;
+      const result = await authServices.login({ email, password });
+
+      res.status(200).json({
+        success: true,
+        message: "Inicio de sesion existoso",
+        data: result,
+      });
+    } catch (error) {
+      if (error.message == "Email no encontrado") {
+        res.status(400).json({
+          success: false,
+          message: error.message,
+        });
+      }
+      if (error.message == "Contraseña incorrecta") {
+        res.status(400).json({
+          success: false,
+          message: error.message,
+        });
+      }
+      res.status(500).json({
+        success: false,
+        message: error.message,
+      });
+    }
+  },
+
   // Google callback — firma CORRECTA con req y res
   async googleCallBack(req, res) {
     try {
