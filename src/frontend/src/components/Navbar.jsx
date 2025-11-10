@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 function Navbar() {
   return (
     <nav className="bg-[#d9c86c] flex justify-between items-center px-8 py-3 shadow-md font-[Quicksand]">
-      {/* Logo + Categorías */}
+      {/* Logo + Categoríass */}
       <div className="flex items-center gap-2">
         <span className="font-bold text-lg text-gray-800">LOVEL SHOP</span>
         <select className="bg-white text-gray-700 border border-gray-300 rounded-md px-2 py-1 text-sm focus:outline-none">
