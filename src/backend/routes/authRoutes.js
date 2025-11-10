@@ -81,6 +81,7 @@ router.get(
   "/google",
   passport.authenticate("google", {
     scope: ["profile", "email"],
+    prompt: "select_account" // <- esto fuerza que aparezca la lista de cuentas
   })
 );
 
