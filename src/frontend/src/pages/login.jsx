@@ -1,129 +1,65 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
-  const GOOGLE_AUTH_URL = import.meta.env.VITE_GOOGLE_AUTH_URL;
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
-
   const navigate = useNavigate();
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
     try {
-      const response = await fetch("http://localhost:3000/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+      const res = await axios.post("http://localhost:3000/api/auth/login", {
+        email,
+        password,
       });
 
-      const data = await response.json();
+      // Guardamos token y nombre del usuario en localStorage
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("user", JSON.stringify(res.data.user));
 
-      if (!response.ok) {
-        throw new Error(data.message || "Error al iniciar sesión");
-      }
-
-      localStorage.setItem("authToken", data.data.token);
-      navigate("/login-success");
-    } catch (err) {
-      setError(err.message);
+      navigate("/"); // Redirigir a home
+    } catch (error) {
+      console.error("Error al iniciar sesión:", error);
+      alert("Credenciales incorrectas");
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-orange-100 to-white flex flex-col items-center justify-center px-6 py-10">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-orange-200">
-        <h1 className="text-3xl font-extrabold text-center text-orange-600 mb-2">
-          🧡 Bienvenido a LOVE SHOP
-        </h1>
-        <p className="text-center text-gray-600 mb-6 text-sm">
-          Inicia sesión para continuar con tus compras
-        </p>
-
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700 text-left"
-            >
-              Correo Electrónico
-            </label>
-            <input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border border-orange-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
-              placeholder="ejemplo@correo.com"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-gray-700 text-left"
-            >
-              Contraseña
-            </label>
-            <input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border border-orange-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
-              placeholder="••••••••"
-            />
-          </div>
-
-          {error && (
-            <p className="text-sm text-center text-red-500">{error}</p>
-          )}
-
-          <button
-            type="submit"
-            className="w-full py-3 text-white font-semibold bg-orange-500 rounded-xl hover:bg-orange-600 transition-all shadow-md"
-          >
-            Iniciar Sesión
-          </button>
-        </form>
-
-        <div className="flex items-center my-6">
-          <div className="flex-grow border-t border-gray-300"></div>
-          <span className="mx-3 text-sm text-gray-500">O</span>
-          <div className="flex-grow border-t border-gray-300"></div>
-        </div>
-
-        <div className="text-center">
-          <a
-            className="inline-block w-full py-3 text-white font-semibold bg-gray-800 rounded-xl hover:bg-orange-600 transition-all shadow-md"
-            href={GOOGLE_AUTH_URL}
-          >
-            Iniciar sesión con Google
-          </a>
-        </div>
-
-        <p className="text-sm text-center text-gray-600 mt-6">
-          ¿No tienes una cuenta?{" "}
-          <Link
-            to="/register"
-            className="font-semibold text-orange-500 hover:underline"
-          >
-            Regístrate aquí
-          </Link>
-        </p>
-
-        <p className="text-orange-600 mt-6 italic text-center">
-          🛒 Accede y disfruta de ofertas exclusivas
-        </p>
-      </div>
+    <div className="flex justify-center items-center h-screen">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white p-8 rounded-lg shadow-md w-80"
+      >
+        <h2 className="text-center text-xl font-bold mb-4">Iniciar Sesión</h2>
+        <input
+          type="email"
+          placeholder="Correo"
+          className="border w-full p-2 mb-3"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <input
+          type="password"
+          placeholder="Contraseña"
+          className="border w-full p-2 mb-3"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <button
+          type="submit"
+          className="bg-blue-500 text-white w-full p-2 rounded hover:bg-blue-600"
+        >
+          Entrar
+        </button>
+      </form>
     </div>
   );
 }
 
 export default Login;
+
 
 
