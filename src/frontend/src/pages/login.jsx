@@ -33,15 +33,20 @@ function Login() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
-      <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-md">
-        <h1 className="text-2xl font-bold text-center">Iniciar Sesión</h1>
+    <div className="min-h-screen bg-gradient-to-b from-orange-100 to-white flex flex-col items-center justify-center px-6 py-10">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-orange-200">
+        <h1 className="text-3xl font-extrabold text-center text-orange-600 mb-2">
+          🧡 Bienvenido a LOVE SHOP
+        </h1>
+        <p className="text-center text-gray-600 mb-6 text-sm">
+          Inicia sesión para continuar con tus compras
+        </p>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 text-left"
             >
               Correo Electrónico
             </label>
@@ -51,14 +56,15 @@ function Login() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border border-gray-300 rounded-md shadow-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 mt-1 border border-orange-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
+              placeholder="ejemplo@correo.com"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 text-left"
             >
               Contraseña
             </label>
@@ -68,7 +74,8 @@ function Login() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border border-gray-300 rounded-md shadow-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 mt-1 border border-orange-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
+              placeholder="••••••••"
             />
           </div>
 
@@ -76,44 +83,47 @@ function Login() {
             <p className="text-sm text-center text-red-500">{error}</p>
           )}
 
-          <div>
-            <button
-              type="submit"
-              className="w-full px-4 py-2 text-white font-medium bg-blue-500 border border-transparent rounded-md shadow-md hover:bg-orange-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-            >
-              Iniciar Sesión
-            </button>
-          </div>
+          <button
+            type="submit"
+            className="w-full py-3 text-white font-semibold bg-orange-500 rounded-xl hover:bg-orange-600 transition-all shadow-md"
+          >
+            Iniciar Sesión
+          </button>
         </form>
 
-        <div className="flex items-center">
+        <div className="flex items-center my-6">
           <div className="flex-grow border-t border-gray-300"></div>
-          <span className="mx-4 text-sm font-medium text-gray-500">O</span>
+          <span className="mx-3 text-sm text-gray-500">O</span>
           <div className="flex-grow border-t border-gray-300"></div>
         </div>
 
         <div className="text-center">
           <a
-            className="inline-flex items-center justify-center w-full px-4 py-2 text-sm font-medium text-white bg-blue-600 border border-transparent rounded-md shadow-sm hover:bg-orange-500 transition-colors"
+            className="inline-block w-full py-3 text-white font-semibold bg-gray-800 rounded-xl hover:bg-orange-600 transition-all shadow-md"
             href={GOOGLE_AUTH_URL}
           >
             Iniciar sesión con Google
           </a>
         </div>
 
-        <p className="text-sm text-center text-gray-600">
-          ¿No tienes una cuenta?
+        <p className="text-sm text-center text-gray-600 mt-6">
+          ¿No tienes una cuenta?{" "}
+          <Link
+            to="/register"
+            className="font-semibold text-orange-500 hover:underline"
+          >
+            Regístrate aquí
+          </Link>
         </p>
-        <Link
-          to="/register"
-          className="font-medium text-blue-600 hover:text-orange-500"
-        >
-          Regístrate aquí
-        </Link>
+
+        <p className="text-orange-600 mt-6 italic text-center">
+          🛒 Accede y disfruta de ofertas exclusivas
+        </p>
       </div>
     </div>
   );
 }
 
 export default Login;
+
 
