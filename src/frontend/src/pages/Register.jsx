@@ -7,10 +7,8 @@ function Register() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
 
-  // Para redirigir al usuario después del registro
   const navigate = useNavigate();
 
-  // Función que se ejecuta al enviar el formulario
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError(null);
@@ -18,9 +16,7 @@ function Register() {
     try {
       const response = await fetch("http://localhost:3000/api/auth/register", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password }),
       });
 
@@ -30,7 +26,7 @@ function Register() {
         throw new Error(data.message || "Error al registrar el usuario");
       }
 
-      console.log("Usuario registrado:", data);
+      localStorage.setItem("authToken", data.data.token);
       navigate("/login-success");
     } catch (err) {
       setError(err.message);
@@ -38,86 +34,113 @@ function Register() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
-      <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-md">
-        <h1 className="text-2xl font-bold text-center">Crear una cuenta</h1>
+    <div className="min-h-screen bg-gradient-to-b from-orange-100 to-white flex flex-col items-center justify-center px-6 py-10">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 border border-orange-200">
+        <h1 className="text-3xl font-extrabold text-center text-orange-600 mb-2">
+          🧡 Bienvenido a LOVE SHOP
+        </h1>
+        <p className="text-center text-gray-600 mb-6 text-sm">
+          Crea tu cuenta para continuar con tus compras
+        </p>
 
         <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Nombre */}
           <div>
             <label
               htmlFor="name"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 text-left"
             >
               Nombre
             </label>
             <input
               id="name"
-              name="name"
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full px-3 py-2 mt-1 border border-orange-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
+              placeholder="Tu nombre"
             />
           </div>
 
+          {/* Correo Electrónico */}
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 text-left"
             >
               Correo Electrónico
             </label>
             <input
               id="email"
-              name="email"
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full px-3 py-2 mt-1 border border-orange-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
+              placeholder="ejemplo@correo.com"
             />
           </div>
 
+          {/* Contraseña */}
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-gray-700 text-left"
             >
               Contraseña
             </label>
             <input
               id="password"
-              name="password"
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 mt-1 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+              className="w-full px-3 py-2 mt-1 border border-orange-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
+              placeholder="••••••••"
             />
           </div>
 
-          {/* Mensaje de error*/}
-          {error && <p className="text-sm text-center text-red-600">{error}</p>}
+          {/* Mensaje de error */}
+          {error && <p className="text-sm text-center text-red-500">{error}</p>}
 
-          <div>
-            <button
-              type="submit"
-              className="w-full px-4 py-2 font-medium text-white bg-indigo-600 border border-transparent rounded-md shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-            >
-              Registrarse
-            </button>
-          </div>
+          <button
+            type="submit"
+            className="w-full py-3 text-white font-semibold bg-orange-500 rounded-xl hover:bg-orange-600 transition-all shadow-md"
+          >
+            Crear Cuenta
+          </button>
         </form>
 
-        <p className="text-sm text-center text-gray-600">
+        <div className="flex items-center my-6">
+          <div className="flex-grow border-t border-gray-300"></div>
+          <span className="mx-3 text-sm text-gray-500">O</span>
+          <div className="flex-grow border-t border-gray-300"></div>
+        </div>
+
+        {/* Botón para autenticación con Google */}
+        <div className="text-center">
+          <a
+            className="inline-block w-full py-3 text-white font-semibold bg-gray-800 rounded-xl hover:bg-orange-600 transition-all shadow-md"
+            href={import.meta.env.VITE_GOOGLE_AUTH_URL}
+          >
+            Crear cuenta con Google
+          </a>
+        </div>
+
+        {/* Enlace para iniciar sesión */}
+        <p className="text-sm text-center text-gray-600 mt-6">
           ¿Ya tienes una cuenta?{" "}
           <Link
             to="/login"
-            className="font-medium text-indigo-600 hover:text-indigo-500"
+            className="font-semibold text-orange-500 hover:underline"
           >
             Inicia sesión
           </Link>
+        </p>
+
+        <p className="text-orange-600 mt-6 italic text-center">
+          🛒 Accede y disfruta de ofertas exclusivas
         </p>
       </div>
     </div>
@@ -125,3 +148,4 @@ function Register() {
 }
 
 export default Register;
+
