@@ -1,11 +1,13 @@
+// src/App.jsx
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import LoginSuccess from "./pages/LoginSuccess";
-import ProductsPage from "./pages/ProductsPage";  // Asegúrate de importar la página de productos
-import CartPage from "./pages/CartPage";  // Importa la página del carrito
+import ProductsPage from "./pages/ProductsPage";
+import CartPage from "./pages/CartPage"; // Asegúrate de importar tu página de carrito
+import CheckoutPage from "./pages/CheckoutPage"; // Importamos la página de checkout
 
 function App() {
   return (
@@ -17,14 +19,16 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/login-success" element={<LoginSuccess />} />
-        <Route path="/category/:category" element={<ProductsPage />} />  {/* Ruta para los productos filtrados por categoría */}
-        <Route path="/cart" element={<CartPage />} />  {/* Ruta para el carrito de compras */}
+        <Route path="/category/:category" element={<ProductsPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} /> {/* Agregamos la ruta de checkout */}
       </Routes>
     </BrowserRouter>
   );
 }
 
 export default App;
+
 
 
 
